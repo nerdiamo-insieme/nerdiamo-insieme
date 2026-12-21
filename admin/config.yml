@@ -1,0 +1,311 @@
+{
+ "backend": {
+  "name": "github",
+  "repo": "nerdiamo-insieme/nerdiamo-insieme",
+  "branch": "main"
+ },
+ "publish_mode": "editorial_workflow",
+ "locale": "it",
+ "media_folder": "assets/foto",
+ "public_folder": "assets/foto",
+ "collections": [
+  {
+   "name": "articoli",
+   "label": "Articoli",
+   "folder": "content/articoli",
+   "create": true,
+   "format": "json",
+   "slug": "{{slug}}",
+   "fields": [
+    {
+     "name": "titolo",
+     "label": "Titolo",
+     "widget": "string"
+    },
+    {
+     "name": "cat",
+     "label": "Categoria",
+     "widget": "select",
+     "options": [
+      "Anime",
+      "Cinema",
+      "Serie TV",
+      "Gaming",
+      "Marvel",
+      "DC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo",
+      "PC Gaming"
+     ]
+    },
+    {
+     "name": "data",
+     "label": "Data",
+     "widget": "datetime",
+     "format": "YYYY-MM-DD",
+     "date_format": "DD/MM/YYYY",
+     "time_format": false
+    },
+    {
+     "name": "img",
+     "label": "Foto",
+     "widget": "image",
+     "required": false
+    },
+    {
+     "name": "estratto",
+     "label": "Sommario",
+     "widget": "text"
+    },
+    {
+     "name": "corpo",
+     "label": "Testo completo",
+     "widget": "markdown"
+    },
+    {
+     "name": "fonte",
+     "label": "Link della fonte",
+     "widget": "string",
+     "required": false
+    },
+    {
+     "name": "autore",
+     "label": "Autore",
+     "widget": "string"
+    },
+    {
+     "name": "min",
+     "label": "Minuti di lettura",
+     "widget": "number",
+     "default": 3
+    },
+    {
+     "name": "viste",
+     "label": "Punteggio tendenza",
+     "widget": "number",
+     "default": 0
+    },
+    {
+     "name": "news",
+     "label": "Badge NEWS",
+     "widget": "boolean",
+     "default": false
+    },
+    {
+     "name": "spoiler",
+     "label": "Badge SPOILER",
+     "widget": "boolean",
+     "default": false
+    },
+    {
+     "name": "tag",
+     "label": "Tag",
+     "widget": "list",
+     "field": {
+      "name": "v",
+      "label": "Voce",
+      "widget": "string"
+     }
+    }
+   ]
+  },
+  {
+   "name": "recensioni",
+   "label": "Recensioni",
+   "folder": "content/recensioni",
+   "create": true,
+   "format": "json",
+   "slug": "{{slug}}",
+   "fields": [
+    {
+     "name": "titolo",
+     "label": "Titolo",
+     "widget": "string"
+    },
+    {
+     "name": "cat",
+     "label": "Categoria",
+     "widget": "select",
+     "options": [
+      "Anime",
+      "Film",
+      "Serie TV",
+      "Videogiochi"
+     ]
+    },
+    {
+     "name": "data",
+     "label": "Data",
+     "widget": "datetime",
+     "format": "YYYY-MM-DD",
+     "date_format": "DD/MM/YYYY",
+     "time_format": false
+    },
+    {
+     "name": "img",
+     "label": "Foto",
+     "widget": "image",
+     "required": false
+    },
+    {
+     "name": "voto",
+     "label": "Voto",
+     "widget": "number",
+     "value_type": "float",
+     "min": 0,
+     "max": 10
+    },
+    {
+     "name": "pro",
+     "label": "Pro",
+     "widget": "list",
+     "field": {
+      "name": "v",
+      "label": "Voce",
+      "widget": "string"
+     }
+    },
+    {
+     "name": "contro",
+     "label": "Contro",
+     "widget": "list",
+     "field": {
+      "name": "v",
+      "label": "Voce",
+      "widget": "string"
+     }
+    },
+    {
+     "name": "giudizio",
+     "label": "Giudizio finale",
+     "widget": "text"
+    },
+    {
+     "name": "corpo",
+     "label": "Testo completo",
+     "widget": "markdown"
+    },
+    {
+     "name": "fonte",
+     "label": "Link della fonte",
+     "widget": "string",
+     "required": false
+    }
+   ]
+  },
+  {
+   "name": "liste",
+   "label": "Trailer e uscite",
+   "files": [
+    {
+     "name": "trailer",
+     "label": "Trailer",
+     "file": "content/trailer.json",
+     "format": "json",
+     "fields": [
+      {
+       "name": "voci",
+       "label": "Voci",
+       "widget": "list",
+       "fields": [
+        {
+         "name": "titolo",
+         "label": "Titolo",
+         "widget": "string"
+        },
+        {
+         "name": "cat",
+         "label": "Categoria",
+         "widget": "select",
+         "options": [
+          "Anime",
+          "Cinema",
+          "Serie TV",
+          "Gaming",
+          "Marvel",
+          "DC",
+          "PlayStation",
+          "Xbox",
+          "Nintendo",
+          "PC Gaming"
+         ]
+        },
+        {
+         "name": "data",
+         "label": "Data",
+         "widget": "datetime",
+         "format": "YYYY-MM-DD",
+         "date_format": "DD/MM/YYYY",
+         "time_format": false
+        },
+        {
+         "name": "img",
+         "label": "Foto",
+         "widget": "image",
+         "required": false
+        },
+        {
+         "name": "youtube",
+         "label": "ID YouTube",
+         "widget": "string",
+         "required": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "uscite",
+     "label": "Uscite",
+     "file": "content/uscite.json",
+     "format": "json",
+     "fields": [
+      {
+       "name": "voci",
+       "label": "Voci",
+       "widget": "list",
+       "fields": [
+        {
+         "name": "titolo",
+         "label": "Titolo",
+         "widget": "string"
+        },
+        {
+         "name": "cat",
+         "label": "Categoria",
+         "widget": "select",
+         "options": [
+          "Anime",
+          "Cinema",
+          "Serie TV",
+          "Gaming",
+          "Marvel",
+          "DC",
+          "PlayStation",
+          "Xbox",
+          "Nintendo",
+          "PC Gaming"
+         ]
+        },
+        {
+         "name": "data",
+         "label": "Data",
+         "widget": "datetime",
+         "format": "YYYY-MM-DD",
+         "date_format": "DD/MM/YYYY",
+         "time_format": false
+        },
+        {
+         "name": "dove",
+         "label": "Piattaforma o sala",
+         "widget": "string"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
