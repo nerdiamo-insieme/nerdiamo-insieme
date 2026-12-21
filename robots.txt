@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nerdiamo-insieme.netlify.app/sitemap.xml
